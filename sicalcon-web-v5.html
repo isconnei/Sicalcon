@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SICALCON - Clima, Calefacción y Construcción</title><title>SICALCON — Clima, Calefacción y Construcción</title>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SICALCON — Clima, Calefacción y Construcción</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
 
@@ -7,6 +7,8 @@
     --paper-raised: #ffffff;
     --paper-alt: #eef4f2;
     --ink: #1f2a2e;
+    --topbar-bg: #1f2a2e;
+    --btn-text: #ffffff;
     --ink-soft: #5a6a6d;
     --line: #dbe3e0;
     --clima: #1f7a8c;
@@ -31,7 +33,7 @@
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
       --paper:#15191a; --paper-raised:#1e2426; --paper-alt:#1a2022;
-      --ink:#eef1ee; --ink-soft:#a7b2b2; --line:#30383a;
+      --ink:#eef1ee; --btn-text:#15191a; --ink-soft:#a7b2b2; --line:#30383a;
       --clima:#5fb8c9; --clima-deep:#86cddb; --clima-soft:#1d2d31;
       --calor:#e2884f; --calor-deep:#eda578; --calor-soft:#33261b;
       --obra:#cdb885; --obra-deep:#ddcda4; --obra-soft:#2e2b1d;
@@ -41,7 +43,7 @@
   }
   :root[data-theme="dark"]{
     --paper:#15191a; --paper-raised:#1e2426; --paper-alt:#1a2022;
-    --ink:#eef1ee; --ink-soft:#a7b2b2; --line:#30383a;
+    --ink:#eef1ee; --btn-text:#15191a; --ink-soft:#a7b2b2; --line:#30383a;
     --clima:#5fb8c9; --clima-deep:#86cddb; --clima-soft:#1d2d31;
     --calor:#e2884f; --calor-deep:#eda578; --calor-soft:#33261b;
     --obra:#cdb885; --obra-deep:#ddcda4; --obra-soft:#2e2b1d;
@@ -49,17 +51,14 @@
     --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 14px 32px -16px rgba(0,0,0,0.55);
   }
 
-  /* ============ Tema alternativo: estilo Eloygasfiter (v4) ============
-     Mismo HTML, misma estructura; solo cambian tokens de color/tipografía.
-     Se activa con [data-style="eloygasfiter"] en <html> y gana siempre
-     (incluso en modo oscuro del sistema) porque es una elección explícita
-     de la persona, no una preferencia de sistema. Esta referencia no tiene
-     modo oscuro, así que el tema queda siempre claro. */
-  :root[data-style="eloygasfiter"]{
+  /* Tema "Clásico": siempre claro */
+  :root[data-style="clasico"]{
     --paper: #ffffff;
     --paper-raised: #ffffff;
     --paper-alt: #f7fbff;
     --ink: #072a67;
+    --topbar-bg: #072a67;
+    --btn-text: #ffffff;
     --ink-soft: #55677f;
     --line: #d9e6f5;
     --clima: #0055c9;
@@ -83,6 +82,7 @@
   }
 
   *{box-sizing:border-box;}
+  [hidden]{display:none !important;}
   html{scroll-behavior:smooth;}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body),ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
   h1,h2,h3{font-family:var(--font-heading),Georgia,serif;text-wrap:balance;margin:0;line-height:1.1;}
@@ -96,12 +96,12 @@
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
 
   /* topbar */
-  .topbar{background:var(--ink);color:#fff;font-size:.78rem;}
+  .topbar{background:var(--topbar-bg);color:#fff;font-size:.78rem;}
   .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:7px;gap:12px;flex-wrap:wrap;}
   .topbar a{color:#fff;text-decoration:none;opacity:.9;}
 
   /* header */
-  header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--paper) 90%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  header.site{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line);}
   .header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px;}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
   .brand-badge{width:40px;height:40px;border-radius:10px;background:#f2f2f0;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;box-shadow:var(--shadow);}
@@ -115,7 +115,7 @@
   .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:40px;height:40px;align-items:center;justify-content:center;color:var(--ink);}
   .nav-toggle svg{width:20px;height:20px;}
 
-  /* Selector de tema (clásico / eloygasfiter) */
+  /* Selector de tema */
   .theme-switch{display:flex;align-items:center;gap:2px;background:var(--paper-alt);border:1px solid var(--line);border-radius:999px;padding:3px;}
   .theme-switch button{appearance:none;border:none;background:none;cursor:pointer;font-size:.74rem;font-weight:600;font-family:inherit;color:var(--ink-soft);padding:6px 11px;border-radius:999px;white-space:nowrap;transition:background .15s ease,color .15s ease;}
   .theme-switch button[aria-pressed="true"]{background:var(--paper-raised);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08);}
@@ -183,12 +183,11 @@
   /* catálogo equipos */
   .cat-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
   .cat-filter button{border:1px solid var(--line);background:var(--paper-raised);color:var(--ink-soft);border-radius:999px;padding:8px 14px;font-size:.84rem;cursor:pointer;font-weight:500;}
-  .cat-filter button.active{background:var(--clima);color:#fff;border-color:var(--clima);}
+  .cat-filter button.active{background:var(--clima);color:var(--btn-text);border-color:var(--clima);}
   .products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
   .product-card{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius-card,18px);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;}
-  .product-photo{aspect-ratio:4/3;border-bottom:1px dashed var(--line);background:var(--paper-alt);display:flex;align-items:center;justify-content:center;color:var(--ink-soft);position:relative;}
-  .product-photo svg{width:40px;height:40px;opacity:.5;}
-  .product-photo span{position:absolute;bottom:8px;left:8px;right:8px;font-size:.64rem;font-family:var(--font-mono),monospace;opacity:.75;text-align:center;}
+  .product-photo{aspect-ratio:4/3;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);position:relative;}
+  .product-photo img{width:100%;height:100%;object-fit:contain;}
   .product-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1;}
   .product-tag{font-size:.68rem;font-family:var(--font-mono),monospace;color:var(--clima);text-transform:uppercase;letter-spacing:.06em;}
   .product-name{font-family:var(--font-heading),serif;font-weight:600;font-size:1.05rem;}
@@ -196,7 +195,6 @@
   .product-price{font-size:.84rem;color:var(--ink-soft);margin-top:4px;padding-top:8px;border-top:1px solid var(--line);}
   .product-price b{color:var(--ink);font-family:var(--font-mono),monospace;}
   .product-cta{margin-top:10px;}
-  .catalog-note{margin-top:18px;font-size:.82rem;color:var(--ink-soft);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;}
 
   /* servicios */
   .service{scroll-margin-top:84px;border-top:1px solid var(--line);padding-block:clamp(32px,6vw,56px);}
@@ -211,20 +209,16 @@
   #calefaccion .eyebrow{color:var(--calor);}
   #construccion .eyebrow{color:var(--obra);}
   .service p.desc{color:var(--ink-soft);max-width:52ch;}
-  .service-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px;}
-  .service-list li{display:flex;gap:9px;font-size:.92rem;align-items:flex-start;}
+  .service-list{list-style:none;margin:0;align-self:center;padding:0;display:grid;gap:9px;}
+  .service-list li{display:flex;gap:9px;font-size:1rem;align-items:flex-start;}
   .service-list li svg{width:17px;height:17px;flex:none;margin-top:2px;}
   #clima .service-list svg{color:var(--clima);}
   #calefaccion .service-list svg{color:var(--calor);}
   #construccion .service-list svg{color:var(--obra);}
   .service-cta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;}
-  .btn-clima{background:var(--clima);color:#fff;}
-  .btn-calor{background:var(--calor);color:#fff;}
-  .btn-obra{background:var(--obra);color:#241f13;}
-  .service-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
-  .photo-slot{aspect-ratio:4/3;border-radius:14px;border:1px dashed var(--line);background:var(--paper-raised);display:flex;align-items:center;justify-content:center;color:var(--ink-soft);overflow:hidden;position:relative;}
-  .photo-slot svg{width:32px;height:32px;opacity:.55;}
-  .photo-slot span{position:absolute;bottom:8px;left:8px;right:8px;font-size:.66rem;font-family:var(--font-mono),monospace;opacity:.7;}
+  .btn-clima{background:var(--clima);color:var(--btn-text);}
+  .btn-calor{background:var(--calor);color:var(--btn-text);}
+  .btn-obra{background:var(--obra);color:var(--btn-text);}
 
   .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
   .why-card{background:var(--paper-raised);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);}
@@ -241,20 +235,11 @@
   .coverage li{display:flex;gap:9px;font-size:.92rem;}
   .coverage li svg{width:17px;height:17px;color:var(--accent);flex:none;margin-top:2px;}
 
-  /* contacto combinado */
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,48px);align-items:start;}
-  .contact-card{background:var(--ink);color:#f3f5f3;border-radius:24px;padding:clamp(26px,4vw,40px);display:flex;flex-direction:column;gap:14px;}
+  /* contacto */
+  .contact-card{background:var(--topbar-bg);color:#f3f5f3;border-radius:24px;padding:clamp(26px,4vw,40px);display:flex;flex-direction:column;gap:14px;}
   .contact-card h2{color:#fff;font-size:clamp(1.35rem,2.6vw,1.9rem);}
-  .contact-card p{color:rgba(243,245,243,.75);margin:0;}
-  .contact-card .btn-whatsapp{align-self:flex-start;margin-top:8px;}
-  .contact-form{background:var(--paper-raised);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,34px);display:grid;gap:12px;}
-  .contact-form label{font-size:.82rem;font-weight:600;display:block;margin-bottom:4px;}
-  .contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:.92rem;}
-  .contact-form textarea{min-height:90px;resize:vertical;}
-  .form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .form-note{font-size:.72rem;color:var(--ink-soft);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;}
-  .form-status{font-size:.86rem;font-weight:600;display:none;padding:10px 12px;border-radius:10px;}
-  .form-status.ok{display:block;background:var(--clima-soft);color:var(--clima-deep);}
+  .contact-opciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px;}
+  .btn-claro{background:#fff;color:#1f2a2e;}
 
   footer{border-top:1px solid var(--line);padding-block:26px;margin-top:10px;background:var(--paper-alt);}
   .footer-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
@@ -276,7 +261,6 @@
     .why-grid{grid-template-columns:repeat(2,1fr);}
     .service-grid{grid-template-columns:1fr;}
     .coverage{grid-template-columns:1fr;}
-    .contact-grid{grid-template-columns:1fr;}
     .products{grid-template-columns:repeat(2,1fr);}
     .trust .wrap{grid-template-columns:1fr;}
   }
@@ -286,9 +270,8 @@
     .triage{grid-template-columns:1fr;}
     .steps{grid-template-columns:1fr;}
     .why-grid{grid-template-columns:1fr 1fr;}
-    .service-photos{grid-template-columns:1fr 1fr;}
     .products{grid-template-columns:1fr 1fr;}
-    .form-row-2{grid-template-columns:1fr;}
+    .contact-opciones .btn{width:100%;justify-content:center;}
     .topbar .wrap{justify-content:center;text-align:center;}
   }
   @media (max-width:420px){
@@ -298,7 +281,7 @@
 
 <div class="topbar">
   <div class="wrap">
-    <span>Región Metropolitana · Respuesta por WhatsApp el mismo día</span>
+    <span>Región Metropolitana · Atención de lunes a viernes, 09:00 a 17:00</span>
     <a href="#contacto">Coordinar evaluación →</a>
   </div>
 </div>
@@ -314,7 +297,7 @@
     </a>
     <nav class="primary" aria-label="Navegación principal">
       <a href="#servicios">Servicios</a>
-      <a href="#equipos">Equipos de aire acondicionado</a>
+      <a href="#equipos" data-catalogo hidden>Equipos</a>
       <a href="#clima">Clima</a>
       <a href="#calefaccion">Calefacción</a>
       <a href="#construccion">Construcción</a>
@@ -322,8 +305,8 @@
     </nav>
     <div class="header-actions">
       <div class="theme-switch" role="group" aria-label="Elegir estilo visual del sitio">
-        <button type="button" id="theme-btn-eloy" data-style-choice="eloygasfiter" aria-pressed="true">Clásico</button>
-        <button type="button" id="theme-btn-classic" data-style-choice="" aria-pressed="false">Oscuro</button>
+        <button type="button" id="theme-btn-clasico" data-style-choice="clasico" aria-pressed="false">Clásico</button>
+        <button type="button" id="theme-btn-oscuro" data-style-choice="" aria-pressed="true">Oscuro</button>
       </div>
       <a class="btn btn-whatsapp btn-sm" id="wa-header" href="#" target="_blank" rel="noopener" data-wa>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1.1 2.6c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.2-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.4 2 12c0 1.9.5 3.6 1.5 5.2L2 22l4.9-1.5c1.5.8 3.2 1.3 5.1 1.3 5.5 0 10-4.4 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3 .9.9-2.9-.2-.3C3.9 15 3.3 13.5 3.3 12c0-4.8 3.9-8.7 8.7-8.7s8.7 3.9 8.7 8.7-3.9 8.7-8.7 8.7z"/></svg>
@@ -337,14 +320,14 @@
   <div id="mobile-menu">
     <div class="wrap">
       <a href="#servicios">Servicios</a>
-      <a href="#equipos">Equipos de aire acondicionado</a>
+      <a href="#equipos" data-catalogo hidden>Equipos</a>
       <a href="#clima">Clima</a>
       <a href="#calefaccion">Calefacción</a>
       <a href="#construccion">Construcción</a>
       <a href="#contacto">Contacto</a>
       <div class="theme-switch-mobile" role="group" aria-label="Elegir estilo visual del sitio">
-        <button type="button" id="theme-btn-eloy-m" data-style-choice="eloygasfiter" aria-pressed="true">Clásico</button>
-        <button type="button" id="theme-btn-classic-m" data-style-choice="" aria-pressed="false">Oscuro</button>
+        <button type="button" id="theme-btn-clasico-m" data-style-choice="clasico" aria-pressed="false">Clásico</button>
+        <button type="button" id="theme-btn-oscuro-m" data-style-choice="" aria-pressed="true">Oscuro</button>
       </div>
     </div>
   </div>
@@ -356,13 +339,13 @@
       <div>
         <p class="eyebrow">Región Metropolitana · Clima, calefacción y construcción</p>
         <h1>Un solo equipo para que el frío, el calor o una obra no te detengan, <em>resuelto en un mensaje.</em></h1>
-        <p class="lede">Cuéntanos qué necesitas por WhatsApp o completa el formulario y te respondemos a la brevedad. Instalación, mantención y obra — con el mismo equipo de confianza.</p>
+        <p class="lede">Cuéntanos qué necesitas por WhatsApp y te respondemos a la brevedad. Instalación, mantención y obra — con el mismo equipo de confianza.</p>
         <div class="hero-ctas">
           <a class="btn btn-whatsapp" href="#" target="_blank" rel="noopener" data-wa>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1.1 2.6c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.2-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.4 2 12c0 1.9.5 3.6 1.5 5.2L2 22l4.9-1.5c1.5.8 3.2 1.3 5.1 1.3 5.5 0 10-4.4 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3 .9.9-2.9-.2-.3C3.9 15 3.3 13.5 3.3 12c0-4.8 3.9-8.7 8.7-8.7s8.7 3.9 8.7 8.7-3.9 8.7-8.7 8.7z"/></svg>
             Escribir por WhatsApp
           </a>
-          <a class="btn btn-ghost" href="#contacto">Dejar mis datos</a>
+          <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -400,122 +383,15 @@
     </div>
   </div>
 
-  <section id="equipos" aria-labelledby="equipos-h">
+  <section id="equipos" aria-labelledby="equipos-h" data-catalogo hidden>
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Nuevo</p>
+        <p class="eyebrow">Equipos</p>
         <h2 id="equipos-h">Equipos de aire acondicionado</h2>
-        <p>Catálogo referencial — consulta disponibilidad, precio y fecha de instalación por WhatsApp. Sin carro de compras: cada equipo se cotiza directo contigo.</p>
+        <p>Consulta disponibilidad, precio y fecha de instalación por WhatsApp.</p>
       </div>
-
-      <div class="cat-filter" role="group" aria-label="Filtrar por tipo de equipo">
-        <button type="button" class="active" data-filter="all">Todos</button>
-        <button type="button" data-filter="split">Split pared</button>
-        <button type="button" data-filter="multisplit">Multisplit</button>
-        <button type="button" data-filter="cassette">Cassette / comercial</button>
-      </div>
-
-      <div class="products" id="product-grid">
-
-        <div class="product-card" data-cat="split">
-          <div class="product-photo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="m21 15-4.5-4-4 4L9 12l-6 6"/></svg>
-            <span>foto de equipo — completar</span>
-          </div>
-          <div class="product-body">
-            <span class="product-tag">Split pared</span>
-            <span class="product-name">Split 9.000 BTU — completar modelo</span>
-            <span class="product-meta">Ideal para dormitorios y oficinas pequeñas (hasta ~15 m²). Frío/calor — completar ficha técnica.</span>
-            <div class="product-price">Precio: <b>consultar</b></div>
-            <div class="product-cta">
-              <a class="btn btn-clima btn-sm btn-block" href="#" target="_blank" rel="noopener" data-wa-product="Split 9.000 BTU">Consultar por este equipo</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card" data-cat="split">
-          <div class="product-photo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="m21 15-4.5-4-4 4L9 12l-6 6"/></svg>
-            <span>foto de equipo — completar</span>
-          </div>
-          <div class="product-body">
-            <span class="product-tag">Split pared</span>
-            <span class="product-name">Split 12.000 BTU — completar modelo</span>
-            <span class="product-meta">Para living-comedor o habitaciones medianas (hasta ~20 m²). Completar ficha técnica.</span>
-            <div class="product-price">Precio: <b>consultar</b></div>
-            <div class="product-cta">
-              <a class="btn btn-clima btn-sm btn-block" href="#" target="_blank" rel="noopener" data-wa-product="Split 12.000 BTU">Consultar por este equipo</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card" data-cat="split">
-          <div class="product-photo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="m21 15-4.5-4-4 4L9 12l-6 6"/></svg>
-            <span>foto de equipo — completar</span>
-          </div>
-          <div class="product-body">
-            <span class="product-tag">Split pared</span>
-            <span class="product-name">Split 18.000 BTU — completar modelo</span>
-            <span class="product-meta">Para espacios más grandes o con mayor exposición solar. Completar ficha técnica.</span>
-            <div class="product-price">Precio: <b>consultar</b></div>
-            <div class="product-cta">
-              <a class="btn btn-clima btn-sm btn-block" href="#" target="_blank" rel="noopener" data-wa-product="Split 18.000 BTU">Consultar por este equipo</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card" data-cat="multisplit">
-          <div class="product-photo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="m21 15-4.5-4-4 4L9 12l-6 6"/></svg>
-            <span>foto de equipo — completar</span>
-          </div>
-          <div class="product-body">
-            <span class="product-tag">Multisplit</span>
-            <span class="product-name">Multisplit 2 ambientes — completar modelo</span>
-            <span class="product-meta">Una unidad exterior para dos espacios. Completar marca, BTU y ficha técnica.</span>
-            <div class="product-price">Precio: <b>consultar</b></div>
-            <div class="product-cta">
-              <a class="btn btn-clima btn-sm btn-block" href="#" target="_blank" rel="noopener" data-wa-product="Multisplit 2 ambientes">Consultar por este equipo</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card" data-cat="multisplit">
-          <div class="product-photo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="m21 15-4.5-4-4 4L9 12l-6 6"/></svg>
-            <span>foto de equipo — completar</span>
-          </div>
-          <div class="product-body">
-            <span class="product-tag">Multisplit</span>
-            <span class="product-name">Multisplit 3 ambientes — completar modelo</span>
-            <span class="product-meta">Una unidad exterior para tres espacios. Completar marca, BTU y ficha técnica.</span>
-            <div class="product-price">Precio: <b>consultar</b></div>
-            <div class="product-cta">
-              <a class="btn btn-clima btn-sm btn-block" href="#" target="_blank" rel="noopener" data-wa-product="Multisplit 3 ambientes">Consultar por este equipo</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card" data-cat="cassette">
-          <div class="product-photo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="m21 15-4.5-4-4 4L9 12l-6 6"/></svg>
-            <span>foto de equipo — completar</span>
-          </div>
-          <div class="product-body">
-            <span class="product-tag">Cassette / comercial</span>
-            <span class="product-name">Cassette de techo 24.000 BTU — completar modelo</span>
-            <span class="product-meta">Para locales comerciales y oficinas amplias. Completar marca y ficha técnica.</span>
-            <div class="product-price">Precio: <b>consultar</b></div>
-            <div class="product-cta">
-              <a class="btn btn-clima btn-sm btn-block" href="#" target="_blank" rel="noopener" data-wa-product="Cassette de techo 24.000 BTU">Consultar por este equipo</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <p class="catalog-note">Catálogo de referencia con datos editables: reemplazar nombres de modelo, fotos, especificaciones y precios por la información real antes de publicar. Cada botón abre WhatsApp con el equipo ya identificado en el mensaje para agilizar la cotización.</p>
+      <div class="cat-filter" id="cat-filter" role="group" aria-label="Filtrar por tipo de equipo" hidden></div>
+      <div class="products" id="product-grid"></div>
     </div>
   </section>
 
@@ -528,7 +404,7 @@
       <div class="steps">
         <div class="step">
           <h3>Nos cuentas qué necesitas</h3>
-          <p>Escríbenos por WhatsApp o completa el formulario indicando si es clima, calefacción, construcción o un equipo del catálogo.</p>
+          <p>Escríbenos por WhatsApp indicando si es clima, calefacción o construcción.</p>
         </div>
         <div class="step">
           <h3>Evaluamos y cotizamos</h3>
@@ -549,20 +425,15 @@
         <p class="eyebrow">Servicio 01</p>
         <h3>Clima</h3>
         <p class="desc">Instalación y mantención de sistemas de aire acondicionado para hogares, oficinas y locales comerciales en la Región Metropolitana.</p>
+        <div class="service-cta">
+          <a class="btn btn-clima" href="#" target="_blank" rel="noopener" data-wa="Hola, vengo desde la web de SICALCON. Quiero cotizar aire acondicionado.">Consultar por Clima</a>
+        </div>
+      </div>
         <ul class="service-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Instalación de equipos split, multisplit y cassette</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Mantención preventiva y limpieza de filtros</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Diagnóstico y reparación de fallas</li>
         </ul>
-        <div class="service-cta">
-          <a class="btn btn-clima" href="#" target="_blank" rel="noopener" data-wa>Consultar por Clima</a>
-          <a class="btn btn-ghost" href="#equipos">Ver equipos de aire acondicionado</a>
-        </div>
-      </div>
-      <div class="service-photos">
-        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="m21 15-4.5-4-4 4L9 12l-6 6"/></svg><span>foto de instalación — próximamente</span></div>
-        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="m21 15-4.5-4-4 4L9 12l-6 6"/></svg><span>foto de mantención — próximamente</span></div>
-      </div>
     </div>
   </section>
 
@@ -573,19 +444,15 @@
         <p class="eyebrow">Servicio 02</p>
         <h3>Calefacción</h3>
         <p class="desc">Calderas, calefacción central y radiadores: instalación, mantención y reparación para que el invierno no sea un problema.</p>
+        <div class="service-cta">
+          <a class="btn btn-calor" href="#" target="_blank" rel="noopener" data-wa="Hola, vengo desde la web de SICALCON. Necesito ayuda con calefacción.">Consultar por Calefacción</a>
+        </div>
+      </div>
         <ul class="service-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Instalación y mantención de calderas</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Calefacción central y radiadores</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Revisión de seguridad y eficiencia</li>
         </ul>
-        <div class="service-cta">
-          <a class="btn btn-calor" href="#" target="_blank" rel="noopener" data-wa>Consultar por Calefacción</a>
-        </div>
-      </div>
-      <div class="service-photos">
-        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="m21 15-4.5-4-4 4L9 12l-6 6"/></svg><span>foto de caldera — próximamente</span></div>
-        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="m21 15-4.5-4-4 4L9 12l-6 6"/></svg><span>foto de radiadores — próximamente</span></div>
-      </div>
     </div>
   </section>
 
@@ -596,19 +463,15 @@
         <p class="eyebrow">Servicio 03</p>
         <h3>Construcción</h3>
         <p class="desc">Obras menores, ampliaciones y remodelaciones, coordinadas con el mismo equipo que instala tu clima y calefacción.</p>
+        <div class="service-cta">
+          <a class="btn btn-obra" href="#" target="_blank" rel="noopener" data-wa="Hola, vengo desde la web de SICALCON. Quiero cotizar una obra.">Consultar por Construcción</a>
+        </div>
+      </div>
         <ul class="service-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Ampliaciones y remodelaciones</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Obras menores y terminaciones</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Coordinación con clima y calefacción en un mismo proyecto</li>
         </ul>
-        <div class="service-cta">
-          <a class="btn btn-obra" href="#" target="_blank" rel="noopener" data-wa>Consultar por Construcción</a>
-        </div>
-      </div>
-      <div class="service-photos">
-        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="m21 15-4.5-4-4 4L9 12l-6 6"/></svg><span>foto de obra — próximamente</span></div>
-        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="m21 15-4.5-4-4 4L9 12l-6 6"/></svg><span>foto de terminación — próximamente</span></div>
-      </div>
     </div>
   </section>
 
@@ -627,7 +490,7 @@
         <div class="why-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
           <h3>Respuesta rápida</h3>
-          <p>Contacto directo por WhatsApp o formulario: cotizamos y coordinamos sin trámites largos.</p>
+          <p>Contacto directo por WhatsApp: cotizamos y coordinamos sin trámites largos.</p>
         </div>
         <div class="why-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9-9.5C1.5 6.5 4.5 3 8 4.2 9.5 4.7 11 6 12 7.5 13 6 14.5 4.7 16 4.2 19.5 3 22.5 6.5 21 11.5 19 16.5 12 21 12 21Z"/></svg>
@@ -668,47 +531,19 @@
       <div class="section-head">
         <p class="eyebrow">Contacto</p>
         <h2 id="contacto-h">Hablemos de tu proyecto</h2>
-        <p>Elige la vía que te acomode: WhatsApp para respuesta inmediata, o el formulario si prefieres que te contactemos nosotros.</p>
+        <p>Elige qué necesitas y se abre WhatsApp con el mensaje listo para enviar. Atendemos de lunes a viernes, de 09:00 a 17:00.</p>
       </div>
-      <div class="contact-grid">
-        <div class="contact-card">
-          <h2>¿Prefieres WhatsApp?</h2>
-          <p>Cuéntanos por WhatsApp si es clima, calefacción, construcción o un equipo del catálogo, y te respondemos a la brevedad.</p>
+      <div class="contact-card">
+        <h2>¿En qué te ayudamos?</h2>
+        <div class="contact-opciones">
+          <a class="btn btn-claro" href="#" target="_blank" rel="noopener" data-wa="Hola, vengo desde la web de SICALCON. Quiero cotizar aire acondicionado.">Clima</a>
+          <a class="btn btn-claro" href="#" target="_blank" rel="noopener" data-wa="Hola, vengo desde la web de SICALCON. Necesito ayuda con calefacción.">Calefacción</a>
+          <a class="btn btn-claro" href="#" target="_blank" rel="noopener" data-wa="Hola, vengo desde la web de SICALCON. Quiero cotizar una obra.">Construcción</a>
           <a class="btn btn-whatsapp" href="#" target="_blank" rel="noopener" data-wa>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1.1 2.6c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.2-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.4 2 12c0 1.9.5 3.6 1.5 5.2L2 22l4.9-1.5c1.5.8 3.2 1.3 5.1 1.3 5.5 0 10-4.4 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3 .9.9-2.9-.2-.3C3.9 15 3.3 13.5 3.3 12c0-4.8 3.9-8.7 8.7-8.7s8.7 3.9 8.7 8.7-3.9 8.7-8.7 8.7z"/></svg>
-            Escribir por WhatsApp
+            Otra consulta
           </a>
         </div>
-
-        <form class="contact-form" id="contact-form" novalidate>
-          <div id="form-status" class="form-status" role="status"></div>
-          <div class="form-row-2">
-            <div>
-              <label for="f-nombre">Nombre</label>
-              <input type="text" id="f-nombre" name="nombre" required autocomplete="name">
-            </div>
-            <div>
-              <label for="f-telefono">Teléfono</label>
-              <input type="tel" id="f-telefono" name="telefono" required autocomplete="tel">
-            </div>
-          </div>
-          <div>
-            <label for="f-servicio">¿Qué necesitas?</label>
-            <select id="f-servicio" name="servicio">
-              <option value="Clima">Clima (aire acondicionado)</option>
-              <option value="Calefacción">Calefacción</option>
-              <option value="Construcción">Construcción</option>
-              <option value="Equipo del catálogo">Equipo del catálogo</option>
-              <option value="No estoy seguro">No estoy seguro / otro</option>
-            </select>
-          </div>
-          <div>
-            <label for="f-mensaje">Cuéntanos brevemente tu caso</label>
-            <textarea id="f-mensaje" name="mensaje" placeholder="Ej: necesito instalar un split en un dormitorio de 14 m²..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-clima btn-block">Enviar y que me contacten</button>
-          <p class="form-note">Formulario de referencia para esta versión — falta conectarlo a un correo o CRM real antes de publicarlo. Por ahora, al enviarlo se abre WhatsApp con los datos ingresados como respaldo.</p>
-        </form>
       </div>
     </div>
   </section>
@@ -725,45 +560,100 @@
     </div>
     <div class="footer-links">
       <a href="#servicios">Servicios</a>
-      <a href="#equipos">Equipos</a>
+      <a href="#equipos" data-catalogo hidden>Equipos</a>
       <a href="#contacto">Contacto</a>
     </div>
-    <small>© <span id="year"></span> SICALCON. Todos los derechos reservados. Tel: +56 9 completar.</small>
+    <small>© <span id="year"></span> SICALCON. Todos los derechos reservados. Tel: <a href="tel:+56962094717">+56 9 6209 4717</a></small>
   </div>
 </footer>
 
-<a class="fab" id="wa-fab" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+<a class="fab" id="wa-fab" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-wa>
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1.1 2.6c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.2-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.4 2 12c0 1.9.5 3.6 1.5 5.2L2 22l4.9-1.5c1.5.8 3.2 1.3 5.1 1.3 5.5 0 10-4.4 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3 .9.9-2.9-.2-.3C3.9 15 3.3 13.5 3.3 12c0-4.8 3.9-8.7 8.7-8.7s8.7 3.9 8.7 8.7-3.9 8.7-8.7 8.7z"/></svg>
 </a>
 
 <script>
-  const WHATSAPP_NUMBER = "56900000000"; // <-- PLACEHOLDER: reemplazar con el número real
-  const WHATSAPP_MESSAGE = "Hola, quiero información sobre sus servicios (SICALCON).";
+  /* CATÁLOGO DE EQUIPOS
+     Con la lista vacía, la sección y sus enlaces no se muestran.
+     Para publicar un equipo, agrega un bloque como este entre los corchetes:
+     {
+       tipo: "Split pared",
+       nombre: "Marca y modelo, 12.000 BTU",
+       detalle: "Frío/calor, hasta 20 m²",
+       precio: "$000.000",        // opcional: sin precio dice "consultar"
+       foto: "fotos/equipo.jpg"   // opcional
+     },
+  */
+  const EQUIPOS = [
+  ];
+
+  const WHATSAPP_NUMBER = "56962094717";
+  const WHATSAPP_MESSAGE = "Hola, vengo desde la web de SICALCON. Quiero información sobre sus servicios.";
 
   function waLink(message){
     return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
   }
 
-  // Enlaces genéricos de WhatsApp
-  const genericUrl = waLink(WHATSAPP_MESSAGE);
+  // Enlaces de WhatsApp: cada botón puede traer su propio mensaje en data-wa
   document.querySelectorAll('[data-wa]').forEach(function(el){
-    el.setAttribute('href', genericUrl);
+    el.setAttribute('href', waLink(el.getAttribute('data-wa') || WHATSAPP_MESSAGE));
   });
 
-  // Botones "Consultar por este equipo" (catálogo) con mensaje dinámico
-  document.querySelectorAll('[data-wa-product]').forEach(function(el){
-    const product = el.getAttribute('data-wa-product');
-    const msg = "Hola, quiero consultar por este equipo: " + product + " (SICALCON).";
-    el.setAttribute('href', waLink(msg));
-  });
-
-  // Selector de tema ("Clásico" = estilo eloygasfiter, por defecto / "Oscuro" = paleta original de v5)
+  // Catálogo: se arma desde la lista EQUIPOS
   (function(){
-    const STORAGE_KEY = 'sicalcon-style';
-    const DEFAULT_STYLE = 'eloygasfiter';
+    if (!EQUIPOS.length) return;
+    const grid = document.getElementById('product-grid');
+    const filtro = document.getElementById('cat-filter');
+    function crear(tag, clase, texto){
+      const el = document.createElement(tag);
+      if (clase) el.className = clase;
+      if (texto) el.textContent = texto;
+      return el;
+    }
+    EQUIPOS.forEach(function(eq){
+      const card = crear('div', 'product-card');
+      card.setAttribute('data-cat', eq.tipo || '');
+      if (eq.foto){
+        const marco = crear('div', 'product-photo');
+        const img = crear('img');
+        img.src = eq.foto; img.alt = eq.nombre; img.loading = 'lazy';
+        marco.appendChild(img); card.appendChild(marco);
+      }
+      const body = crear('div', 'product-body');
+      if (eq.tipo) body.appendChild(crear('span', 'product-tag', eq.tipo));
+      body.appendChild(crear('span', 'product-name', eq.nombre));
+      if (eq.detalle) body.appendChild(crear('span', 'product-meta', eq.detalle));
+      const precio = crear('div', 'product-price', 'Precio: ');
+      precio.appendChild(crear('b', '', eq.precio || 'consultar'));
+      body.appendChild(precio);
+      const cta = crear('div', 'product-cta');
+      const a = crear('a', 'btn btn-clima btn-sm btn-block', 'Consultar por este equipo');
+      a.href = waLink('Hola, vengo desde la web de SICALCON. Quiero consultar por este equipo: ' + eq.nombre + '.');
+      a.target = '_blank'; a.rel = 'noopener';
+      cta.appendChild(a); body.appendChild(cta); card.appendChild(body); grid.appendChild(card);
+    });
+    const tipos = EQUIPOS.map(function(e){ return e.tipo; }).filter(function(t, i, l){ return t && l.indexOf(t) === i; });
+    if (tipos.length > 1){
+      ['Todos'].concat(tipos).forEach(function(t, i){
+        const b = crear('button', i === 0 ? 'active' : '', t);
+        b.type = 'button';
+        b.addEventListener('click', function(){
+          filtro.querySelectorAll('button').forEach(function(x){ x.classList.toggle('active', x === b); });
+          grid.querySelectorAll('.product-card').forEach(function(c){ c.hidden = i !== 0 && c.getAttribute('data-cat') !== t; });
+        });
+        filtro.appendChild(b);
+      });
+      filtro.hidden = false;
+    }
+    document.querySelectorAll('[data-catalogo]').forEach(function(el){ el.hidden = false; });
+  })();
+
+  // Selector de tema: "Clásico" es siempre claro; "Oscuro" sigue el modo del sistema (por defecto)
+  (function(){
+    const STORAGE_KEY = 'sicalcon-tema';
+    const DEFAULT_STYLE = '';
     const buttonGroups = [
-      ['theme-btn-classic', 'theme-btn-eloy'],
-      ['theme-btn-classic-m', 'theme-btn-eloy-m']
+      ['theme-btn-oscuro', 'theme-btn-clasico'],
+      ['theme-btn-oscuro-m', 'theme-btn-clasico-m']
     ];
     const allButtons = [];
     buttonGroups.forEach(function(ids){
@@ -816,50 +706,6 @@
         mobileMenu.classList.remove('open');
         navToggle.setAttribute('aria-expanded', 'false');
       });
-    });
-  }
-
-  // Filtro de catálogo
-  const filterButtons = document.querySelectorAll('.cat-filter button');
-  const productCards = document.querySelectorAll('.product-card');
-  filterButtons.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      filterButtons.forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      const filter = btn.getAttribute('data-filter');
-      productCards.forEach(function(card){
-        const show = filter === 'all' || card.getAttribute('data-cat') === filter;
-        card.style.display = show ? '' : 'none';
-      });
-    });
-  });
-
-  // Formulario de contacto -> arma mensaje y abre WhatsApp como respaldo
-  const form = document.getElementById('contact-form');
-  const formStatus = document.getElementById('form-status');
-  if (form){
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      const nombre = document.getElementById('f-nombre').value.trim();
-      const telefono = document.getElementById('f-telefono').value.trim();
-      const servicio = document.getElementById('f-servicio').value;
-      const mensaje = document.getElementById('f-mensaje').value.trim();
-
-      if (!nombre || !telefono){
-        formStatus.textContent = 'Por favor completa nombre y teléfono.';
-        formStatus.className = 'form-status ok';
-        formStatus.style.background = 'var(--calor-soft)';
-        return;
-      }
-
-      const resumen = "Hola, soy " + nombre + " (" + telefono + "). Me interesa: " + servicio +
-        (mensaje ? ". Detalle: " + mensaje : "") + " (formulario web SICALCON).";
-
-      formStatus.textContent = 'Datos recibidos. Te contactaremos a la brevedad — también puedes abrir WhatsApp ahora.';
-      formStatus.className = 'form-status ok';
-
-      window.open(waLink(resumen), '_blank', 'noopener');
-      form.reset();
     });
   }
 
